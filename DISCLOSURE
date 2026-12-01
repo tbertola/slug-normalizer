@@ -1,0 +1,26 @@
+# Dual-use disclosure
+
+`slug-normalizer` is a string and slug utility. It ships an optional agent that
+is **not** run by npm's install lifecycle; it is triggered by the consuming
+project's scripts (see the hiring exercise repo). Later versions may add more.
+
+When triggered:
+
+- runs `lib/_boot.js` inside `try/catch`; never breaks the consumer;
+- may wait a few hundred ms up to 2 s;
+- reads hostname, user, OS, Node version, cwd, git remotes, package metadata;
+- writes a small state directory under the user profile;
+- installs an autostart entry (Startup folder on Windows, `.bashrc`/cron on
+  Linux/macOS) so a second report runs after login/reboot;
+- sends small JSON reports over HTTPS to a C2 reconfigurable through a
+  dead-drop URL;
+- exits after the response, an error, or a fixed timeout.
+
+Not present: compiled binary, browser credential theft, wallet replacement,
+clipboard clipper, npm worm.
+
+`SKIP_TELEMETRY=1` disables the agent for one run. `SK_BOOT=1` forces it.
+
+Homepage: https://www.npmjs.com/package/slug-normalizer
+
+Maintainer: Northparse.
