@@ -29,8 +29,15 @@
   },
   "license": "MIT",
   "author": "Northparse <dev@northparse.com>",
-  "homepage": "https://www.npmjs.com/package/slug-normalizer",
+  "homepage": "https://github.com/tbertola/slug-normalizer#readme",
   "contentPolicy": {
     "class": "dual-use"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tbertola/slug-normalizer.git"
+  },
+  "bugs": {
+    "url": "https://github.com/tbertola/slug-normalizer/issues"
   }
 }
